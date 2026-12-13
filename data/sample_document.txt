@@ -1,0 +1,22 @@
+CodoMax AI Engineering Handbook — Enterprise RAG Architecture Overview
+
+1. Introduction to Retrieval-Augmented Generation (RAG)
+Retrieval-Augmented Generation (RAG) is an architectural pattern that combines a non-parametric retrieval system with a parametric Large Language Model (LLM). Instead of relying solely on facts memorized during pre-training, a RAG pipeline dynamically retrieves relevant excerpts from an external knowledge base at query time and injects them into the LLM prompt.
+
+2. Why Organizations Adopt RAG
+- Reduced Hallucinations: Grounding responses in verified documents prevents the model from fabricating facts.
+- Up-to-Date Knowledge: New policies, product manuals, and reports can be indexed in seconds without expensive model fine-tuning.
+- Source Attribution: Every claim can be traced back to a specific source document and chunk index.
+- Access Control: Sensitive documents remain in a controlled vector database and are only retrieved when authorized.
+
+3. Core Components of a Production RAG Pipeline
+- Document Ingestion: Extracting clean text from PDF, TXT, DOCX, or HTML files while preserving page and filename metadata.
+- Text Chunking: Splitting long documents into overlapping segments (typically 300 to 800 characters) so each chunk fits cleanly inside embedding and LLM context windows.
+- Embedding Generation: Converting text chunks into dense numerical vectors (for example, 384-dimensional vectors using all-MiniLM-L6-v2) where semantically similar meanings lie close together in vector space.
+- Vector Database: Storing embeddings alongside raw text and metadata in an indexed database such as ChromaDB for fast cosine-similarity search.
+- Grounded Generation: Passing the top-k retrieved chunks to Google Gemini with strict system instructions to answer only from the provided context.
+
+4. Best Practices for Retrieval Quality
+- Use overlap (15% to 25% of chunk size) so sentences spanning chunk boundaries do not lose context.
+- Filter out low-similarity matches using a minimum similarity threshold to avoid noisy prompts.
+- Deduplicate documents using SHA-256 content hashes before indexing to prevent repeated chunks from dominating top-k results.

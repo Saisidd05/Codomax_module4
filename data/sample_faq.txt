@@ -1,0 +1,22 @@
+CodoMax Platform & Support Frequently Asked Questions (FAQ)
+
+Q1: What is CodoMax?
+A: CodoMax is a hands-on AI engineering curriculum focused on building production-ready Python applications using Large Language Models, vector databases, and tool-calling agents.
+
+Q2: Which embedding model is used by default in Module 04?
+A: Module 04 uses the Sentence Transformers model "all-MiniLM-L6-v2", which produces 384-dimensional normalized vectors suitable for fast local semantic search.
+
+Q3: Which vector database is used in Module 04 and where is it stored?
+A: Module 04 uses ChromaDB with PersistentClient, storing collections locally in the "chroma_db/" directory so indexed documents persist across application restarts.
+
+Q4: What file formats are supported for upload?
+A: The application supports PDF (.pdf) and plain-text (.txt) files up to 25 MB per file. Scanned image-only PDFs without embedded text will trigger an empty-document warning.
+
+Q5: How does the application prevent duplicate document indexing?
+A: Each uploaded file is hashed using SHA-256. If the same file hash or filename already exists in ChromaDB, indexing is skipped unless the user explicitly enables the "Replace duplicate documents" option.
+
+Q6: What happens if a user asks a question that is not covered by the uploaded documents?
+A: The RAG pipeline instructs Google Gemini to refuse unsupported answers and explicitly state: "I could not find the answer to that question in the uploaded documents."
+
+Q7: Who authored this CodoMax Module 04 reference implementation?
+A: Sai Siddharth N authored this reference implementation.
